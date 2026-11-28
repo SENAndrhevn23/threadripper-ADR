@@ -83,8 +83,8 @@ class OptionsState extends MusicBeatState
 		};
 		add(searchBar);
 
+		// used to save here every time you walked in, two disk writes for literally nothing changed lol
 		changeSelection();
-		ClientPrefs.saveSettings();
 
 		super.create();
 	}

@@ -69,7 +69,7 @@ class CustomFadeTransition extends MusicBeatSubstate
 				var tile = new FlxSprite((x * tileSize) - 16, (y * tileSize) - 16).makeGraphic(24, 24, FlxColor.BLACK);
 				tile.angle = 45;
 				tile.scrollFactor.set();
-
+				tile.active = false; // i'm so gay
 				var normX:Float = (cols > 1) ? (1.0 - (x / (cols - 1))) : 0;
 				var normY:Float = (rows > 1) ? (y / (rows - 1)) : 0;
 				var progress:Float = (normX + normY) * 0.5;
@@ -131,6 +131,7 @@ class CustomFadeTransition extends MusicBeatSubstate
 			var s:Float = Math.sin(phaseT * Math.PI) * MAX_SCALE;
 
 			tile.scale.set(s, s);
+			tile.visible = s > 0.01;
 		}
 
 		if (timer >= duration)
