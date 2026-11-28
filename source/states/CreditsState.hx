@@ -38,6 +38,10 @@ class CreditsState extends MusicBeatState
 		#end
 
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
+			["Threadripper Engine"],
+			["Buateds",			"buated",			"Creator of Threadripper Engine\nCame up with the initial idea of Rendering Mode.",	"https://www.youtube.com/@buateds/featured",	"8E4016"],
+			["MegaByte Ollz",		"mbollz",			"Playtester and Developer",									"https://www.youtube.com/@MBOllz",	"2CA0CF"],
+			[""],
 			["Psych Engine Team"],
 			["Shadow Mario",		"shadowmario",		"Main Programmer and Head of Psych Engine",					"https://ko-fi.com/shadowmario",	"444444"],
 			["Riveren",				"riveren",			"Main Artist/Animator of Psych Engine",						"https://x.com/riverennn",			"14967B"],
