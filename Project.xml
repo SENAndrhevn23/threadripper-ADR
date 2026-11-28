@@ -103,14 +103,13 @@
 	<!--because haxe is a piece of shit-->
 	<haxeflag name="-resource" value="embed/preloaderShit/bf.png@bf_png" />
 	<haxeflag name="-resource" value="embed/preloaderShit/bf.xml@bf_xml" />
-
-
-<haxeflag name="-resource" value="embed/preloaderShit/default.png@font_png" />
-<haxeflag name="-resource" value="embed/preloaderShit/default.xml@font_xml" />
+	<haxeflag name="-resource" value="embed/preloaderShit/default.png@font_png" />
+	<haxeflag name="-resource" value="embed/preloaderShit/default.xml@font_xml" />
 
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" version="5.6.1"/>
+	<haxelib name="hxflac"/>
 	<haxelib name="flixel-addons" version="3.2.2"/>
 	<haxelib name="tjson" version="1.4.0"/>
 

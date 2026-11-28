@@ -53,6 +53,13 @@
       "url": "https://github.com/FunkinCrew/hxcpp"
     },
     {
+      "name": "hxflac",
+      "type": "git",
+      "dir": null,
+      "ref": "4b9eed55c9a8555e8219d11c3f6ad09bf470ac4e",
+      "url": "https://github.com/GreenColdTea/hxflac"
+    },
+    {
       "name": "flxanimate",
       "type": "git",
       "dir": null,
