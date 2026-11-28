@@ -95,11 +95,6 @@
 	</section>
 
 
-	<section if="MODS_ALLOWED">
-		<assets path='list.txt' rename='modsList.txt' />
-	</section>
-	<assets path='art/readme.txt' rename='do NOT readme.txt' />
-
 	<!-- OpenAL config -->
 	<section if="desktop">
 		<assets path="alsoft.txt" rename="plugins/alsoft.ini" type="text" if="windows"/>
