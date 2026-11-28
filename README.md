@@ -94,18 +94,7 @@ haxelib set openfl 9.3.3
 ```
 
 ### windows
-
 you need visual studio (2022 community is fine) with the **MSVC C++ build tools** and a **windows 10/11 sdk**. without msvc it wont build at all
-
-then open cmd in the engine folder and do
-
-```
-haxelib run lime build windows
-```
-
-(the plain `lime` command might not be set up on your pc, `haxelib run lime` always works)
-
-exe ends up in `export/release/windows/bin/ThrEngine.exe`
 
 #### stuff that breaks on windows
 - **C1001 internal compiler error**: msvc is running out of memory. do this before building:
@@ -129,7 +118,6 @@ then set up haxelib and build
 
 ```
 mkdir ~/haxelib && haxelib setup ~/haxelib
-haxelib run lime build mac
 ```
 
 ### linux
@@ -154,10 +142,17 @@ then
 
 ```
 mkdir ~/haxelib && haxelib setup ~/haxelib
-haxelib run lime build linux
 ```
 
 precompiled headers are off on linux in Project.xml so the first build is slow, thats normal
+
+## FOR COMPILING (Windows, macOS, Linux)
+
+Run:
+
+```sh
+haxelib run lime test cpp -final -64
+```
 
 ## credits
 
@@ -165,7 +160,7 @@ precompiled headers are off on linux in Project.xml so the first build is slow, 
 - lzma sdk by igor pavlov and zstd by facebook, both bundled in `source/notefield/native`
 - me (bu) for everything else
 
-license is in `LICENSE`, same as psych
+license is in `LICENSE.md`, same as psych
 
 this repo looks so bad rn im sorry :sob:
 i luv my gf
