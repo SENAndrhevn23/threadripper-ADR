@@ -1,5 +1,14 @@
 # Threadripper Engine (post-reset)
 
+![version](https://img.shields.io/badge/version-0.2.8-red)
+![psych](https://img.shields.io/badge/based%20on-psych%20engine%201.0.4-blueviolet)
+![haxe](https://img.shields.io/badge/haxe-4.3.4%2B-orange?logo=haxe&logoColor=white)
+![lime](https://img.shields.io/badge/lime-8.1.2-green)
+![openfl](https://img.shields.io/badge/openfl-9.3.3-blue)
+![flixel](https://img.shields.io/badge/flixel-5.6.1-lightblue)
+![platforms](https://img.shields.io/badge/platforms-windows%20%7C%20mac%20%7C%20linux-lightgrey)
+![license](https://img.shields.io/badge/license-apache%202.0-yellow)
+
 ok so the old threadripper engine (fnf-table-engine) got cancelled. it was built on js engine / psych 0.6.3 and it got way too messy to keep going so i nuked it and started over from zero
 
 this one is a fork of **Psych Engine 1.0.4**. same psych you know, lua and hscript and mods all still work, but the note system got ripped out and replaced with a way faster one so it can actually run the insane spam charts without dying
