@@ -2,6 +2,7 @@ package backend;
 
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
+import flixel.util.FlxGradient;
 import openfl.Lib;
 
 // firkdaghy night fun kngiu
@@ -10,18 +11,25 @@ class CustomFadeTransition extends MusicBeatSubstate
 	public static var finishCallback:Void->Void;
 
 	var isTransIn:Bool = false;
+	var diamond:Bool = true;
 
+	// diamond shit
 	var tiles:FlxTypedGroup<FlxSprite>;
 	var tileDelays:Array<Float> = [];
 	var startTime:Int = 0;
 	var duration:Float = 0.5;
 	var tileAnimTime:Float = 0.25;
 
+	// good ol psych fade
+	var transBlack:FlxSprite;
+	var transGradient:FlxSprite;
+
 	static inline var MAX_SCALE:Float = 1.95;
 
 	public function new(duration:Float, isTransIn:Bool)
 	{
-		this.duration = 0.5;
+		diamond = ClientPrefs.data.transitionEffect != 'Fade';
+		this.duration = diamond ? 0.5 : duration;
 		this.tileAnimTime = this.duration * 0.5;
 		this.isTransIn = isTransIn;
 		super();
@@ -34,6 +42,17 @@ class CustomFadeTransition extends MusicBeatSubstate
 		var width:Int = Std.int(FlxG.width / Math.max(camera.zoom, 0.001));
 		var height:Int = Std.int(FlxG.height / Math.max(camera.zoom, 0.001));
 
+		if (diamond)
+			makeTiles(width, height);
+		else
+			makeFade(width, height);
+
+		super.create();
+		startTime = Lib.getTimer();
+	}
+
+	function makeTiles(width:Int, height:Int)
+	{
 		var tileSize:Int = 32;
 		var cols:Int = Math.ceil(width / tileSize) + 2;
 		var rows:Int = Math.ceil(height / tileSize) + 2;
@@ -63,15 +82,42 @@ class CustomFadeTransition extends MusicBeatSubstate
 				tiles.add(tile);
 			}
 		}
+	}
 
-		super.create();
-		startTime = Lib.getTimer();
+	function makeFade(width:Int, height:Int)
+	{
+		transGradient = FlxGradient.createGradientFlxSprite(1, height, (isTransIn ? [0x0, FlxColor.BLACK] : [FlxColor.BLACK, 0x0]));
+		transGradient.scale.x = width;
+		transGradient.updateHitbox();
+		transGradient.scrollFactor.set();
+		transGradient.screenCenter(X);
+		add(transGradient);
+
+		transBlack = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+		transBlack.scale.set(width, height + 400);
+		transBlack.updateHitbox();
+		transBlack.scrollFactor.set();
+		transBlack.screenCenter(X);
+		add(transBlack);
+
+		if(isTransIn)
+			transGradient.y = transBlack.y - transBlack.height;
+		else
+			transGradient.y = -transGradient.height;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 
+		if (diamond)
+			updateTiles();
+		else
+			updateFade(elapsed);
+	}
+
+	function updateTiles()
+	{
 		var timer:Float = (Lib.getTimer() - startTime) / 1000.0;
 
 		for (i in 0...tiles.members.length)
@@ -88,6 +134,26 @@ class CustomFadeTransition extends MusicBeatSubstate
 		}
 
 		if (timer >= duration)
+		{
+			close();
+		}
+	}
+
+	function updateFade(elapsed:Float)
+	{
+		final height:Float = FlxG.height * Math.max(camera.zoom, 0.001);
+		final targetPos:Float = transGradient.height + 50 * Math.max(camera.zoom, 0.001);
+		if(duration > 0)
+			transGradient.y += (height + targetPos) * elapsed / duration;
+		else
+			transGradient.y = (targetPos) * elapsed;
+
+		if(isTransIn)
+			transBlack.y = transGradient.y + transGradient.height;
+		else
+			transBlack.y = transGradient.y - transBlack.height;
+
+		if(transGradient.y >= targetPos)
 		{
 			close();
 		}
