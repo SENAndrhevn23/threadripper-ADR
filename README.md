@@ -68,29 +68,20 @@ you need haxe 4.3.4 or newer and git. get haxe from [haxe.org](https://haxe.org/
 
 ### libraries
 
-these are the versions i build with, other versions might work but dont blame me if they dont
-
-```
-haxelib install lime 8.1.2
-haxelib install openfl 9.3.3
-haxelib install flixel 5.6.1
-haxelib install flixel-addons 3.2.2
-haxelib install tjson 1.4.0
-haxelib install hscript-iris 1.1.3
-haxelib install hxvlc 2.0.1
-haxelib install hxdiscord_rpc 1.2.4
-haxelib install hxcpp
-haxelib git linc_luajit https://github.com/superpowers04/linc_luajit
-haxelib git flxanimate https://github.com/Dot-Stuff/flxanimate
+run:
+```sh
+haxelib run hmm install
 ```
 
-`grig.audio` and `funkin.vis` are needed too if `BASE_GAME_FILES` is on in Project.xml (it is by default). same ones psych 1.0.4 uses so just grab them the way psych does
-
-if you have newer lime/openfl installed too make sure the right ones are set:
-
+if you don't have hmm installed:
+```sh
+haxelib install hmm
 ```
-haxelib set lime 8.1.2
-haxelib set openfl 9.3.3
+
+### FOR PEOPLE THAT GET "Error while running command - haxelib path hxflac"
+go out of the threadripper folder in cmd, and run:
+```sh
+haxelib git hxflac https://github.com/GreenColdTea/hxflac
 ```
 
 ### windows
