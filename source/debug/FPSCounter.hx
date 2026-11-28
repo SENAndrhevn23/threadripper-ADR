@@ -46,8 +46,7 @@ class FPSCounter extends TextField
 		autoSize = LEFT;
 		multiline = true;
 		text = "FPS: ";
-		// thicc outline like scoreTxt
-		filters = [for(i in 0...8) new DropShadowFilter(0.75, i * 45, 0x000000, 1, 0, 0, 2, 1)];
+		filters = [for(i in 0...4) new DropShadowFilter(1, i * 90, 0x000000, 1, 0, 0, 1, 1)];
 
 		times = [];
 	}

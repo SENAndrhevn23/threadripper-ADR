@@ -150,7 +150,10 @@ class Main extends Sprite
 		#if LUA_ALLOWED Lua.set_callbacks_function(cpp.Callable.fromStaticFunction(psychlua.CallbackHandler.call)); #end
 		Controls.instance = new Controls();
 		ClientPrefs.loadDefaultKeys();
-		addChild(new ThrGame(game.width, game.height, game.initialState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen));
+		var thr = new ThrGame(game.width, game.height, game.initialState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen);
+		// openfl hit tests the whole camera canvas through cairo on every single mouse move event. flixel only listens on the stage anyways so just turn it off
+		thr.mouseEnabled = thr.mouseChildren = false;
+		addChild(thr);
 		Lib.current.stage.window.onRender.add(ThrGame.moreFrames, false, -1000); // after openfl's own render
 
 		#if !mobile
