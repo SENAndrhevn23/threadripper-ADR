@@ -1,6 +1,6 @@
 # Threadripper Engine (post-reset)
 
-![version](https://img.shields.io/badge/version-0.2.8-red)
+![version](https://img.shields.io/badge/version-0.3.0-red)
 ![psych](https://img.shields.io/badge/based%20on-psych%20engine%201.0.4-blueviolet)
 ![haxe](https://img.shields.io/badge/haxe-4.3.4%2B-orange?logo=haxe&logoColor=white)
 ![lime](https://img.shields.io/badge/lime-8.1.2-green)
@@ -166,3 +166,6 @@ precompiled headers are off on linux in Project.xml so the first build is slow, 
 - me (bu) for everything else
 
 license is in `LICENSE`, same as psych
+
+this repo looks so bad rn im sorry :sob:
+i luv my gf
